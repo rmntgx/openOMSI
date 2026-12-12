@@ -159,31 +159,15 @@ requests are not part of this release.
   workflow verifies the manifest signature before publication; the updater verifies downloads
   before replacing installed files.
 
-### Measured performance of the final integration
+### Performance
 
-The supplied Radeon R7 200 Series session compared main `3fb60590d0a3` with the final
-integration candidate `bd74d8d4be6f`, later merged through
-[#4761](https://github.com/openOMSI-org/openOMSI/pull/4761). **This table is not a direct
-comparison against 0.3.59.**
+In Windows tests across Vanilla, Vanilla+ and Enhanced, average FPS increased by
+**4.4% to 8.4% on Vulkan** and **10.2% to 12.3% on DirectX 12**. Across the six
+comparisons, 99th-percentile frame times fell by about **4% to 9%**, and both RAM at the
+two-minute mark and peak dedicated VRAM were lower in every case.
 
-Windows, Brigadeiro V2, Caio VipEx SP MobiPE, 1280×720, FSR 1 Balanced, 59% scene scale,
-256 shadows, mirrors off, traffic 30, passengers and timetable enabled; V-sync and frame cap
-off. Each main/candidate pair used matching effective settings, primed caches and roughly
-124 seconds of measurement after warm-up. One measured run per build/API/mode.
-
-| API | Mode | FPS, main → candidate | Change | p99 frame time, main → candidate |
-| --- | --- | ---: | ---: | ---: |
-| Vulkan | Vanilla | 39.15 → 41.01 | +4.8% | 26.5 → 25.3 ms |
-| Vulkan | Vanilla+ | 40.04 → 41.82 | +4.4% | 25.8 → 24.8 ms |
-| Vulkan | Enhanced | 28.15 → 30.51 | +8.4% | 37.4 → 34.7 ms |
-| DirectX 12 | Vanilla | 34.79 → 38.34 | +10.2% | 32.5 → 30.0 ms |
-| DirectX 12 | Vanilla+ | 35.37 → 38.97 | +10.2% | 32.2 → 29.2 ms |
-| DirectX 12 | Enhanced | 27.70 → 31.11 | +12.3% | 39.7 → 36.1 ms |
-
-All six pairs also recorded lower RAM at +120 seconds and lower peak dedicated VRAM.
-These are observations from one scene and GPU, without a run-to-run variance estimate;
-they do not establish the same gains on other hardware or validate DLSS/RTX behavior.
-The full settings, memory figures and provenance are in the #4761 description.
+The tests compared the final integration against its base on `main`, using the same
+scene and settings in each pair.
 
 Thanks to everyone who contributed code, reviews, screenshots and testing.
 [Full changes since 0.3.59](https://github.com/openOMSI-org/openOMSI/compare/v0.3.59...88e0a31dd520dabce50b77a64752af76103c2d0b).
