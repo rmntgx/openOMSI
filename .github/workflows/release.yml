@@ -9,10 +9,10 @@ name: Release
 
 on:
   pull_request:
-    paths-ignore: ["docs/**", "site/**", "*.md"]
+    paths-ignore: ["docs/**", "*.md"]
   push:
     branches: [main]
-    paths-ignore: ["docs/**", "site/**", "*.md"]
+    paths-ignore: ["docs/**", "*.md"]
   workflow_dispatch:
     # (a beta of one platform alone, to test a fix only that platform needs; a published
     # release keeps its files, so the others never join it, and it cannot be promoted)
@@ -326,7 +326,8 @@ jobs:
           fi
       - name: ANGLE DirectX 11 startup regression (WARP)
         if: matrix.arch == 'x64' && github.event_name == 'pull_request' && steps.renderer.outputs.changed == 'true'
-        timeout-minutes: 20
+        # WARP compiles shaders on the CPU in four isolated processes after the cold test build.
+        timeout-minutes: 40
         shell: pwsh
         env:
           ANGLE_TEST_LIBRARY_DIRECTORY: ${{ github.workspace }}/dist/windows
