@@ -8,9 +8,14 @@ promoted to stable releases (see [docs/VERSIONING.md](docs/VERSIONING.md)); the 
 
 ## 0.3.60
 
-This beta brings a new loading screen, rendering and memory improvements, and a more
-consistent OMSI 2 driving model. It includes the changes merged since 0.3.59; open pull
-requests are not part of this release.
+**Driving feels closer to OMSI 2.** Tyre grip now responds more accurately to the road
+surface and weather, buses stay put under braking, and articulated buses behave more
+naturally in turns. This beta also brings a new loading screen, rendering optimizations
+that reduce unnecessary work, lower memory use in testing, and fixes across the game.
+
+**0.3.60 marks the start of a shift in how we release openOMSI.** We aim to ship smaller,
+more frequent updates as testing allows, so players can get fixes sooner. We'll test each
+update before making it available.
 
 ### Before you update
 
