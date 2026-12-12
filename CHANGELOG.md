@@ -40,6 +40,7 @@ requests are not part of this release.
   Enhanced. Plain materials avoid work intended for more complex surfaces.
 - Improved recovery of nearby scenery textures and vehicle mipmaps, memory-pressure handling,
   and the persistent DirectX 12 cache.
+- Windows tests recorded lower RAM and peak VRAM use with both Vulkan and DirectX 12.
 - Enhanced uses a cheaper glass path when panes are dry and clear. Daytime lighting avoids
   unnecessary work from map lamps, and shadow handling is more consistent at low frame rates.
 - Road markings remain clearer at a distance with low anisotropic filtering. Corrections also
@@ -158,16 +159,6 @@ requests are not part of this release.
 - New releases use a signed update manifest, archive-file hashes and `SHA256SUMS`. The release
   workflow verifies the manifest signature before publication; the updater verifies downloads
   before replacing installed files.
-
-### Performance
-
-In Windows tests across Vanilla, Vanilla+ and Enhanced, average FPS increased by
-**4.4% to 8.4% on Vulkan** and **10.2% to 12.3% on DirectX 12**. Across the six
-comparisons, 99th-percentile frame times fell by about **4% to 9%**, and both RAM at the
-two-minute mark and peak dedicated VRAM were lower in every case.
-
-The tests compared the final integration against its base on `main`, using the same
-scene and settings in each pair.
 
 Thanks to everyone who contributed code, reviews, screenshots and testing.
 [Full changes since 0.3.59](https://github.com/openOMSI-org/openOMSI/compare/v0.3.59...88e0a31dd520dabce50b77a64752af76103c2d0b).
